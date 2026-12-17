@@ -2,7 +2,11 @@
 
 Extensión para Chrome/Edge que corrige, desde el navegador, el bloqueo del captcha al solicitar el código de recuperación de contraseña en `contribuyentes.seniat.gob.ve`.
 
+**Versión afectada identificada:** Portal del Contribuyente **0.8.1**, según `APP_VERSION: "0.8.1"` en la copia local de [`config.js`](other/contribuyentes.seniat.gob.ve/config.js). El bundle inspeccionado corresponde a esa copia; este dato no confirma si la versión publicada actualmente sigue siendo la misma ni si otras versiones presentan el fallo.
+
 ## ¿Cuál es el bug?
+
+**Descripción breve:** En el paso 2 de recuperación de contraseña, el portal solicita un código de verificación, pero no muestra el captcha que el servidor exige para enviarlo. La petición de OTP omite `captchaToken`; el servidor responde `CAPTCHA_REQUIRED` y la persona queda atrapada en ese paso sin una forma de completar la verificación.
 
 ![Paso 2 de recuperación: el portal muestra «Por seguridad, debe completar el captcha para continuar», pero no ofrece una imagen ni un campo para introducirlo.](SSERROR.png)
 
