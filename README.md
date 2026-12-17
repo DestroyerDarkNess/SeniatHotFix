@@ -2,17 +2,17 @@
 
 Extensión para Chrome/Edge que corrige, desde el navegador, el bloqueo del captcha al solicitar el código de recuperación de contraseña en `contribuyentes.seniat.gob.ve`.
 
-**Versión afectada identificada:** Portal del Contribuyente **0.8.1**, según `APP_VERSION: "0.8.1"` en la copia local de [`config.js`](other/contribuyentes.seniat.gob.ve/config.js). El bundle inspeccionado corresponde a esa copia; este dato no confirma si la versión publicada actualmente sigue siendo la misma ni si otras versiones presentan el fallo.
+**Versión afectada identificada:** Portal del Contribuyente **0.8.1**, según `APP_VERSION: "0.8.1"` definida en `config.js`. 
 
 ## ¿Cuál es el bug?
 
-**Descripción breve:** En el paso 2 de recuperación de contraseña, el portal solicita un código de verificación, pero no muestra el captcha que el servidor exige para enviarlo. La petición de OTP omite `captchaToken`; el servidor responde `CAPTCHA_REQUIRED` y la persona queda atrapada en ese paso sin una forma de completar la verificación.
+En el paso 2 de recuperación de contraseña, el portal solicita un código de verificación, pero no muestra el captcha que el servidor exige para enviarlo. La petición de OTP omite `captchaToken`; el servidor responde `CAPTCHA_REQUIRED` y la persona queda atrapada en ese paso sin una forma de completar la verificación.
 
 ![Paso 2 de recuperación: el portal muestra «Por seguridad, debe completar el captcha para continuar», pero no ofrece una imagen ni un campo para introducirlo.](SSERROR.png)
 
 *Captura del fallo real: tras pulsar «Enviar código», aparece el error de captcha requerido y el formulario permanece en el paso 2 sin mostrar cómo completarlo. Los datos de la cuenta aparecen ocultos en la captura.*
 
-En **«Olvidé mi contraseña» → «¿Dónde quieres recibir el código?» (paso 2 de 4)**, al pulsar **«Enviar código»**, el frontend llama a `POST /api/user/password-recovery/otp`. La función `_g` del bundle inspeccionado (`other/contribuyentes.seniat.gob.ve/assets/index-w-yCYL2j.js`) construye el cuerpo **solo con** `recoveryToken` y `channel`:
+En **«Olvidé mi contraseña» → «¿Dónde quieres recibir el código?» (paso 2 de 4)**, al pulsar **«Enviar código»**, el frontend llama a `POST /api/user/password-recovery/otp`. La función `_g` del bundle inspeccionado (`server/contribuyentes.seniat.gob.ve/assets/index-w-yCYL2j.js`) construye el cuerpo **solo con** `recoveryToken` y `channel`:
 
 ```json
 { "recoveryToken": "...", "channel": "EMAIL" }
