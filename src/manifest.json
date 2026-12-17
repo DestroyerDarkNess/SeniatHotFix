@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "SENIAT Recovery Captcha Hotfix",
+  "version": "1.0.0",
+  "description": "Muestra el captcha requerido al enviar el código de recuperación del SENIAT.",
+  "permissions": [],
+  "content_scripts": [
+    {
+      "matches": ["https://contribuyentes.seniat.gob.ve/*"],
+      "js": ["captcha-dialog.js", "captcha.js", "interceptor.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ]
+}
