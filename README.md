@@ -46,11 +46,12 @@ El video muestra cómo aparece el captcha al solicitar el código, cómo se resu
 
 ## Instalación
 
-1. Abra `chrome://extensions` (o `edge://extensions`).
-2. Active **Modo de desarrollador** y elija **Cargar descomprimida**.
-3. Seleccione la carpeta `src/` y recargue la página del portal.
-4. En el proceso «Olvidé mi contraseña», elija el canal de envío del código y resuelva manualmente el captcha presentado.
+1. Descargue la extension [Descargar aqui](https://github.com/DestroyerDarkNess/SeniatHotFix/archive/refs/heads/main.zip) y descomprima el archivo `main.zip`
+2. Abra `chrome://extensions` (o `edge://extensions`).
+3. Active **Modo de desarrollador** y elija **Cargar descomprimida**.
+4. Seleccione la carpeta `src/` dentro de los archivos descomprimidos y recargue la página del portal Seniat.
+5. En el proceso «Olvidé mi contraseña», elija el canal de envío del código y resuelva manualmente el captcha presentado. Como en el video mostrado arriba.
 
 No se guardan códigos, contraseñas ni tokens y la extensión no intenta resolver o eludir el captcha. Solo intercepta las peticiones POST de OTP al origen API configurado por el portal; no modifica el código almacenado en `other/`.
 
-Pruebas locales: `node --test tests/*.test.js` desde la carpeta del proyecto. Un usuario confirmó que el flujo funcionó en el portal; ese resultado no garantiza compatibilidad con futuras versiones. Si el portal cambia su API, será necesario actualizar la extensión.
+Pruebas locales: `node --test tests/*.test.js` desde la carpeta del proyecto. 
