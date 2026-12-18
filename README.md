@@ -46,9 +46,9 @@ El video muestra cómo aparece el captcha al solicitar el código, cómo se resu
 
 ## Instalación
 
-1. Descargue la extension [Descargar aqui](https://github.com/DestroyerDarkNess/SeniatHotFix/archive/refs/heads/main.zip) y descomprima el archivo `main.zip`
-2. Abra `chrome://extensions` (o `edge://extensions`).
-3. Active **Modo de desarrollador** y elija **Cargar descomprimida**.
+1. Descargue la extension [Descargar aqui](https://github.com/DestroyerDarkNess/SeniatHotFix/archive/refs/heads/main.zip) y descomprima el archivo `SeniatHotFix-main.zip`
+2. Abra [chrome://extensions](chrome://extensions) o [edge://extensions](edge://extensions) dependiendo de su navegador.
+3. Active **Modo de desarrollador** y elija **Cargar descomprimida** .
 4. Seleccione la carpeta `src/` dentro de los archivos descomprimidos y recargue la página del portal Seniat.
 5. En el proceso «Olvidé mi contraseña», elija el canal de envío del código y resuelva manualmente el captcha presentado. Como en el video mostrado arriba.
 
