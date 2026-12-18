@@ -38,6 +38,12 @@ Un script cargado al inicio en el contexto de la página intercepta **únicament
 
 No altera otros endpoints ni modifica el bundle del portal. No resuelve ni elude el captcha automáticamente. Esta solución es un **hotfix del lado del usuario**: la corrección definitiva corresponde al frontend del SENIAT, que debería presentar el captcha y enviar su token en el paso 2.
 
+## Demostración en video
+
+https://github.com/user-attachments/assets/ec755b94-d979-47af-8472-6d6d0e564f99
+
+El video muestra cómo aparece el captcha al solicitar el código, cómo se resuelve manualmente y cómo continúa la recuperación. Si el visor de Markdown no reproduce archivos MP4, abre el enlace para verlo o descargarlo.
+
 ## Instalación
 
 1. Abra `chrome://extensions` (o `edge://extensions`).
